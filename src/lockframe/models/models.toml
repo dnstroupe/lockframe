@@ -1,0 +1,53 @@
+# Every model Lockframe can load. A model only loads when its file matches sha256.
+# sha256 = "" means "not pinned yet": the registry refuses to load it.
+# Pinning every entry is a Milestone 1 task: download, verify the license, record the hash.
+
+[[model]]
+id = "ccip"
+task = "anime character identity embedding"
+version = "ccip-caformer-24-randaug-pruned"
+url = "https://huggingface.co/deepghs/ccip_onnx/resolve/main/ccip-caformer-24-randaug-pruned/model_feat.onnx"
+sha256 = ""
+license = "OpenRAIL"
+commercial_use = true
+notes = "Has use restrictions. Expects a crop with one character. Default model in dghs-imgutils."
+
+[[model]]
+id = "dinov2-base"
+task = "general appearance embedding"
+version = "facebook/dinov2-base (onnx-community export)"
+url = "https://huggingface.co/onnx-community/dinov2-base/resolve/main/onnx/model.onnx"
+sha256 = ""
+license = "Apache-2.0"
+commercial_use = true
+notes = "Same family VBench uses for subject consistency."
+
+[[model]]
+id = "anime-face"
+task = "anime face detection"
+version = "deepghs/anime_face_detection face_detect_v1.4_n"
+url = "https://huggingface.co/deepghs/anime_face_detection/resolve/main/face_detect_v1.4_n/model.onnx"
+sha256 = ""
+license = "MIT"
+commercial_use = true
+notes = "Confirm the ONNX file name in this folder during M1."
+
+[[model]]
+id = "yunet"
+task = "real-person face detection"
+version = "face_detection_yunet_2023mar"
+url = "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx"
+sha256 = ""
+license = "Apache-2.0"
+commercial_use = true
+notes = "OpenCV Zoo. Stored with Git LFS, so download through the LFS media URL."
+
+[[model]]
+id = "sface"
+task = "real-person face identity embedding"
+version = "face_recognition_sface_2021dec"
+url = "https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx"
+sha256 = ""
+license = "Apache-2.0"
+commercial_use = true
+notes = "Used instead of InsightFace, whose pretrained models are non-commercial."

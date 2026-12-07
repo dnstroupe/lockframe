@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "lockframe_version": "0.1.0.dev0",
+  "project": "sample-project",
+  "run_id": "sample-0001",
+  "created_at": "2026-12-06T12:00:00Z",
+  "config_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "mode": "anime",
+  "verdict": "fail",
+  "models": [
+    {
+      "id": "ccip",
+      "version": "ccip-caformer-24-randaug-pruned",
+      "license": "OpenRAIL"
+    },
+    {
+      "id": "dinov2-base",
+      "version": "facebook/dinov2-base",
+      "license": "Apache-2.0"
+    }
+  ],
+  "looks": {
+    "mira/default": [
+      "bible/mira/front.png",
+      "bible/mira/side.png",
+      "bible/mira/back.png"
+    ],
+    "mira/winter": [
+      "bible/mira/winter-1.png",
+      "bible/mira/winter-2.png"
+    ],
+    "kenji/default": [
+      "bible/kenji/front.png",
+      "bible/kenji/side.png"
+    ]
+  },
+  "shots": [
+    {
+      "shot": 0,
+      "clip": "clips/01.mp4",
+      "start_s": 0.0,
+      "end_s": 3.2,
+      "thumbnail": null,
+      "scores": {
+        "mira/default": 0.91,
+        "kenji/default": 0.88
+      },
+      "thresholds": {
+        "mira/default": 0.78,
+        "kenji/default": 0.74
+      },
+      "not_checked": 0,
+      "unknown": 0
+    },
+    {
+      "shot": 1,
+      "clip": "clips/01.mp4",
+      "start_s": 3.2,
+      "end_s": 6.0,
+      "thumbnail": null,
+      "scores": {
+        "mira/default": 0.71
+      },
+      "thresholds": {
+        "mira/default": 0.78
+      },
+      "not_checked": 0,
+      "unknown": 0
+    },
+    {
+      "shot": 2,
+      "clip": "clips/02.mp4",
+      "start_s": 0.0,
+      "end_s": 4.5,
+      "thumbnail": null,
+      "scores": {
+        "mira/winter": 0.86,
+        "kenji/default": 0.62
+      },
+      "thresholds": {
+        "mira/winter": 0.8,
+        "kenji/default": 0.74
+      },
+      "not_checked": 1,
+      "unknown": 0
+    },
+    {
+      "shot": 3,
+      "clip": "clips/02.mp4",
+      "start_s": 4.5,
+      "end_s": 7.0,
+      "thumbnail": null,
+      "scores": {
+        "kenji/default": 0.83
+      },
+      "thresholds": {
+        "kenji/default": 0.74
+      },
+      "not_checked": 0,
+      "unknown": 1
+    }
+  ],
+  "flags": [
+    {
+      "shot": 1,
+      "character": "mira",
+      "look": "default",
+      "type": "off_model",
+      "severity": "medium",
+      "score": 0.71,
+      "threshold": 0.78,
+      "margin": 0.07,
+      "measures": {
+        "identity": 0.69,
+        "dinov2": 0.74,
+        "color_delta_e": null
+      },
+      "reference_image": "bible/mira/front.png",
+      "frame_crop": "crops/s1-mira.png",
+      "waived": false,
+      "waiver_reason": null,
+      "note": "Outfit: scarf color shifted from red to maroon."
+    },
+    {
+      "shot": 2,
+      "character": "kenji",
+      "look": "default",
+      "type": "off_model",
+      "severity": "high",
+      "score": 0.62,
+      "threshold": 0.74,
+      "margin": 0.12,
+      "measures": {
+        "identity": 0.58,
+        "dinov2": 0.68,
+        "color_delta_e": null
+      },
+      "reference_image": "bible/kenji/front.png",
+      "frame_crop": "crops/s2-kenji.png",
+      "waived": false,
+      "waiver_reason": null,
+      "note": null
+    },
+    {
+      "shot": 2,
+      "character": "mira",
+      "look": "winter",
+      "type": "jump",
+      "severity": "low",
+      "score": 0.82,
+      "threshold": 0.85,
+      "margin": 0.03,
+      "measures": {
+        "identity": null,
+        "dinov2": null,
+        "color_delta_e": null
+      },
+      "reference_image": "bible/mira/winter-1.png",
+      "frame_crop": "crops/s2-mira.png",
+      "waived": true,
+      "waiver_reason": "Costume change into winter coat is intended.",
+      "note": null
+    }
+  ]
+}

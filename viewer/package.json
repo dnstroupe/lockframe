@@ -1,0 +1,33 @@
+{
+  "name": "lockframe-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static report viewer for Lockframe continuity checks",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "gen:types": "json2ts -i ../schema/report.schema.json -o src/report.generated.ts --bannerComment \"/* Generated from schema/report.schema.json by npm run gen:types. Do not edit. */\"",
+    "check:types": "npm run gen:types && git diff --exit-code -- src/report.generated.ts"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^24.1.1",
+    "json-schema-to-typescript": "^15.0.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vitest": "^2.0.5"
+  }
+}

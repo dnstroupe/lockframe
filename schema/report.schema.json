@@ -1,0 +1,344 @@
+{
+  "$defs": {
+    "Measures": {
+      "additionalProperties": false,
+      "properties": {
+        "color_delta_e": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Delta E"
+        },
+        "dinov2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dinov2"
+        },
+        "identity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identity"
+        }
+      },
+      "title": "Measures",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "license"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "ReportFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "title": "Character",
+          "type": "string"
+        },
+        "frame_crop": {
+          "title": "Frame Crop",
+          "type": "string"
+        },
+        "look": {
+          "title": "Look",
+          "type": "string"
+        },
+        "margin": {
+          "minimum": 0,
+          "title": "Margin",
+          "type": "number"
+        },
+        "measures": {
+          "$ref": "#/$defs/Measures"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional Gemini note. Never changes verdict.",
+          "title": "Note"
+        },
+        "reference_image": {
+          "title": "Reference Image",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "shot": {
+          "minimum": 0,
+          "title": "Shot",
+          "type": "integer"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "type": {
+          "enum": [
+            "off_model",
+            "jump",
+            "color"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "waived": {
+          "default": false,
+          "title": "Waived",
+          "type": "boolean"
+        },
+        "waiver_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Waiver Reason"
+        }
+      },
+      "required": [
+        "shot",
+        "character",
+        "look",
+        "type",
+        "severity",
+        "score",
+        "threshold",
+        "margin",
+        "reference_image",
+        "frame_crop"
+      ],
+      "title": "ReportFlag",
+      "type": "object"
+    },
+    "ShotResult": {
+      "additionalProperties": false,
+      "properties": {
+        "clip": {
+          "title": "Clip",
+          "type": "string"
+        },
+        "end_s": {
+          "minimum": 0,
+          "title": "End S",
+          "type": "number"
+        },
+        "not_checked": {
+          "default": 0,
+          "description": "Crops skipped as too small or blurry",
+          "minimum": 0,
+          "title": "Not Checked",
+          "type": "integer"
+        },
+        "scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Combined score per look, keyed 'character/look'",
+          "title": "Scores",
+          "type": "object"
+        },
+        "shot": {
+          "minimum": 0,
+          "title": "Shot",
+          "type": "integer"
+        },
+        "start_s": {
+          "minimum": 0,
+          "title": "Start S",
+          "type": "number"
+        },
+        "thresholds": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Thresholds",
+          "type": "object"
+        },
+        "thumbnail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thumbnail"
+        },
+        "unknown": {
+          "default": 0,
+          "description": "Crops not confidently matched to a look",
+          "minimum": 0,
+          "title": "Unknown",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "shot",
+        "clip",
+        "start_s",
+        "end_s"
+      ],
+      "title": "ShotResult",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/dnstroupe/lockframe/schema/report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "config_hash": {
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "flags": {
+      "items": {
+        "$ref": "#/$defs/ReportFlag"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "lockframe_version": {
+      "title": "Lockframe Version",
+      "type": "string"
+    },
+    "looks": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "description": "Reference image paths per 'character/look'",
+      "title": "Looks",
+      "type": "object"
+    },
+    "mode": {
+      "enum": [
+        "anime",
+        "live"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/ModelInfo"
+      },
+      "title": "Models",
+      "type": "array"
+    },
+    "project": {
+      "title": "Project",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/ShotResult"
+      },
+      "title": "Shots",
+      "type": "array"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "pass_with_waivers"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lockframe_version",
+    "project",
+    "run_id",
+    "created_at",
+    "config_hash",
+    "mode",
+    "verdict",
+    "models",
+    "looks",
+    "shots",
+    "flags"
+  ],
+  "title": "Report",
+  "type": "object"
+}

@@ -1,0 +1,85 @@
+/* Design tokens from the Lockframe spec, Section 3. Dark is the default theme. */
+:root {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-label: 11px;
+  --text-body: 13px;
+  --text-body-lg: 15px;
+  --text-section: 18px;
+  --text-title: 24px;
+
+  --bg: #111214;
+  --panel: #18191c;
+  --raised: #202226;
+  --line: #2c2e33;
+  --text: #ecedef;
+  --text-dim: #a1a4ab;
+  --text-faint: #6e727a;
+
+  --pass: #3fb68b;
+  --warn: #e8a33d;
+  --fail: #e5484d;
+  --waived: #8b8f98;
+  --focus: #7c8cf8;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-cell: 4px;
+  --radius-panel: 8px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-drawer: 180ms;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f6f7;
+  --panel: #ffffff;
+  --raised: #f0f0f2;
+  --line: #dcdde1;
+  --text: #141518;
+  --text-dim: #4b4f57;
+  --text-faint: #6b6f78;
+  --pass: #1f7a58;
+  --warn: #8a5a0b;
+  --fail: #b4232a;
+  --waived: #5f636c;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-drawer: 0ms;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--text-body) / 20px var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

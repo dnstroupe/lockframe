@@ -1,0 +1,67 @@
+name: Lockframe continuity check
+description: Check AI-generated clips against a character bible and fail the job on drift.
+author: David Stroupe
+branding:
+  icon: film
+  color: purple
+
+inputs:
+  clips:
+    description: Folder of clips to check
+    required: true
+  config:
+    description: Path to lockframe.yaml
+    required: false
+    default: lockframe.yaml
+  version:
+    description: Lockframe version to install from PyPI (published from v1.0.0)
+    required: false
+    default: "1.0.0"
+  explain:
+    description: Send flagged crops to Gemini for notes. Needs a GEMINI_API_KEY secret.
+    required: false
+    default: "false"
+
+outputs:
+  verdict:
+    description: pass, fail or pass_with_waivers
+    value: ${{ steps.check.outputs.verdict }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install Lockframe
+      shell: bash
+      run: pipx install "lockframe[vision]==${{ inputs.version }}"
+
+    - name: Restore model and embedding cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cache/lockframe
+          .lockframe
+        key: lockframe-${{ inputs.version }}-${{ hashFiles(inputs.config) }}
+
+    - name: Run check
+      id: check
+      shell: bash
+      env:
+        LOCKFRAME_EXPLAIN: ${{ inputs.explain }}
+      run: |
+        set +e
+        lockframe check "${{ inputs.clips }}" --config "${{ inputs.config }}" --out lockframe-report
+        code=$?
+        verdict=$([ "$code" = 0 ] && echo pass || echo fail)
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        exit $code
+
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: lockframe-report
+        path: lockframe-report
